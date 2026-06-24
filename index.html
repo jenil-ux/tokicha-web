@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokicha — VIP Road, Surat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1035;
+    --ink-soft:#2A1B4D;
+    --magenta:#FF2E88;
+    --yellow:#FFD23F;
+    --tangerine:#FF6B35;
+    --mint:#2EE6A6;
+    --cream:#FFF8F0;
+    --cream-dim:#F4ECDF;
+    --line: rgba(255,248,240,0.16);
+    --shadow-hard: 6px 6px 0px rgba(27,16,53,1);
+    --shadow-hard-sm: 4px 4px 0px rgba(27,16,53,1);
+    --radius: 22px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 18% 24%, rgba(255,46,136,0.18), transparent 40%),
+      radial-gradient(circle at 82% 12%, rgba(255,210,63,0.14), transparent 38%),
+      radial-gradient(circle at 70% 80%, rgba(46,230,166,0.10), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .display{
+    font-family:'Archivo Black', sans-serif;
+    text-transform:uppercase;
+    line-height:0.95;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px; position:relative; z-index:2;}
+
+  /* respect reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(27,16,53,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Archivo Black', sans-serif;
+    font-size:1.5rem;
+    letter-spacing:-0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--yellow);
+    display:inline-block;
+    box-shadow:0 0 0 4px rgba(255,210,63,0.18);
+  }
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{
+    font-size:0.92rem; font-weight:600;
+    opacity:0.82;
+    position:relative;
+    padding:4px 0;
+  }
+  nav.links a:hover{opacity:1;}
+  nav.links a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--yellow); outline-offset:3px; border-radius:4px;
+  }
+  .navlinks-inner{display:flex; gap:28px;}
+  @media (max-width:780px){ .navlinks-inner{display:none;} }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--magenta);
+    color:var(--cream);
+    font-weight:700;
+    padding:12px 22px;
+    border-radius:100px;
+    box-shadow:var(--shadow-hard-sm);
+    border:2px solid var(--ink);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+    font-size:0.95rem;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0px rgba(27,16,53,1);}
+  .btn:active{ transform:translate(0,0); box-shadow:1px 1px 0px rgba(27,16,53,1);}
+  .btn.yellow{ background:var(--yellow); color:var(--ink);}
+  .btn.ghost{ background:transparent; border:2px solid var(--cream); box-shadow:none;}
+  .btn.ghost:hover{ background:rgba(255,248,240,0.08); transform:none; }
+  .btn svg{width:18px; height:18px; flex-shrink:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:70px 0 90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:50px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    background:rgba(255,210,63,0.12);
+    border:1px solid rgba(255,210,63,0.4);
+    color:var(--yellow);
+    font-weight:700; font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:7px 16px;
+    border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow svg{width:14px;height:14px;}
+
+  .hero h1{
+    font-size:clamp(2.6rem, 6.2vw, 4.6rem);
+    color:var(--cream);
+  }
+  .hero h1 .hl{
+    color:var(--magenta);
+    -webkit-text-stroke: 2px var(--cream);
+  }
+  .hero h1 .hl2{ color:var(--yellow); }
+
+  .hero p.lead{
+    margin-top:22px;
+    font-size:1.1rem;
+    line-height:1.6;
+    color:rgba(255,248,240,0.78);
+    max-width:520px;
+  }
+
+  .hero-ctas{
+    margin-top:34px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+
+  .hero-meta{
+    margin-top:30px;
+    display:flex; gap:26px; flex-wrap:wrap;
+  }
+  .meta-item{font-size:0.88rem; color:rgba(255,248,240,0.65); display:flex; align-items:center; gap:7px;}
+  .meta-item b{color:var(--cream); font-weight:700;}
+  .stars{color:var(--yellow); letter-spacing:1px;}
+
+  /* receipt ticket card */
+  .ticket{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:14px;
+    padding:28px 26px 30px;
+    box-shadow:10px 10px 0px rgba(255,46,136,0.4), 0 0 0 2px var(--ink);
+    transform:rotate(2.5deg);
+    max-width:340px;
+    margin:0 auto;
+    font-family:'Plus Jakarta Sans', monospace;
+    position:relative;
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; height:14px;
+    background:
+      radial-gradient(circle 7px at 0 7px, transparent 7px, var(--ink) 7.5px) ,
+      radial-gradient(circle 7px at 14px 7px, var(--cream) 7px, transparent 7.5px);
+    background-size: 14px 14px;
+    background-repeat: repeat-x;
+    display:none;
+  }
+  .ticket-head{
+    text-align:center;
+    border-bottom:2px dashed rgba(27,16,53,0.25);
+    padding-bottom:16px; margin-bottom:16px;
+  }
+  .ticket-head .t-logo{ font-family:'Archivo Black'; font-size:1.4rem; }
+  .ticket-head .t-sub{ font-size:0.72rem; letter-spacing:0.1em; opacity:0.6; margin-top:4px; text-transform:uppercase;}
+  .ticket-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:0.92rem; margin-bottom:10px;
+  }
+  .ticket-row span:first-child{ opacity:0.65; }
+  .ticket-row span:last-child{ font-weight:700; text-align:right;}
+  .ticket-divider{ border-top:2px dashed rgba(27,16,53,0.25); margin:14px 0; }
+  .ticket-total{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'Archivo Black'; font-size:1.05rem;
+  }
+  .ticket-foot{
+    text-align:center; margin-top:16px;
+    font-size:0.7rem; letter-spacing:0.08em; opacity:0.55;
+    text-transform:uppercase;
+  }
+  .ticket-badge{
+    position:absolute; top:-16px; right:-14px;
+    background:var(--mint); color:var(--ink);
+    font-family:'Archivo Black'; font-size:0.72rem;
+    padding:8px 12px; border-radius:50px;
+    transform:rotate(-8deg);
+    border:2px solid var(--ink);
+    box-shadow:3px 3px 0px rgba(27,16,53,1);
+  }
+
+  .squiggle{
+    width:120px; height:24px;
+    margin-top:14px;
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{ position:relative; z-index:2; padding:90px 0; }
+  .section-head{ max-width:640px; margin-bottom:50px; }
+  .section-tag{
+    color:var(--mint); font-weight:700; font-size:0.8rem;
+    letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:10px; display:block;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    color:var(--cream);
+  }
+  .section-head p{
+    margin-top:14px; color:rgba(255,248,240,0.7); font-size:1.02rem; line-height:1.6;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-strip{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:18px;
+  }
+  @media (max-width:900px){ .gallery-strip{ grid-template-columns: repeat(2,1fr); } }
+
+  .photo-slot{
+    aspect-ratio: 3/4;
+    border-radius:18px;
+    border:2px solid var(--ink);
+    position:relative;
+    overflow:hidden;
+    display:flex; align-items:flex-end;
+    box-shadow:var(--shadow-hard-sm);
+    transition:transform 0.2s ease;
+  }
+  .photo-slot:hover{ transform:translateY(-6px); }
+  .photo-slot.tall{ grid-row: span 1; }
+  .photo-slot .ph-fill{
+    position:absolute; inset:0;
+  }
+  .photo-slot .ph-label{
+    position:relative; z-index:2;
+    padding:16px;
+    font-weight:700; font-size:0.85rem;
+    color:var(--cream);
+    text-shadow:0 2px 8px rgba(0,0,0,0.4);
+  }
+  .photo-slot .ph-add{
+    position:absolute; top:12px; right:12px; z-index:3;
+    background:rgba(27,16,53,0.55);
+    color:var(--cream);
+    font-size:0.65rem; font-weight:700;
+    padding:5px 10px; border-radius:100px;
+    letter-spacing:0.05em; text-transform:uppercase;
+    border:1px solid rgba(255,248,240,0.3);
+  }
+  .ph-1{ background:linear-gradient(155deg, var(--magenta), #C2186A 70%); }
+  .ph-2{ background:linear-gradient(155deg, var(--yellow), var(--tangerine) 75%); }
+  .ph-3{ background:linear-gradient(155deg, var(--mint), #16A876 75%); }
+  .ph-4{ background:linear-gradient(155deg, #8B5CF6, var(--ink-soft) 75%); }
+
+  .photo-slot .ph-fill::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.22), transparent 45%);
+  }
+  .ph-icon{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0.35;
+  }
+  .ph-icon svg{ width:64px; height:64px; }
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{ display:flex; gap:10px; margin-bottom:38px; flex-wrap:wrap; }
+  .menu-tab{
+    background:transparent;
+    border:2px solid var(--line);
+    color:rgba(255,248,240,0.7);
+    padding:10px 20px;
+    border-radius:100px;
+    font-weight:700; font-size:0.88rem;
+    transition:all 0.15s ease;
+  }
+  .menu-tab.active{
+    background:var(--yellow); color:var(--ink); border-color:var(--yellow);
+  }
+  .menu-tab:hover:not(.active){ border-color:var(--cream); color:var(--cream); }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:16px;
+  }
+  @media (max-width:780px){ .menu-grid{ grid-template-columns:1fr; } }
+
+  .menu-item{
+    display:none;
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 22px;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .menu-item.show{ display:flex; }
+  .menu-item .mi-name{ font-weight:700; font-size:1.02rem; color:var(--cream);}
+  .menu-item .mi-desc{ font-size:0.85rem; color:rgba(255,248,240,0.55); margin-top:5px; line-height:1.5;}
+  .menu-item .mi-price{
+    font-family:'Archivo Black'; color:var(--yellow); font-size:1.05rem; white-space:nowrap;
+  }
+  .menu-item .mi-tag{
+    display:inline-block; margin-top:8px;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+    background:rgba(46,230,166,0.14); color:var(--mint);
+    padding:3px 9px; border-radius:100px;
+  }
+
+  .menu-cta{
+    margin-top:40px; text-align:center;
+  }
+
+  /* ---------- ABOUT / INFO ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1fr 1fr;
+    gap:50px; align-items:center;
+  }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; } }
+
+  .info-card{
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px;
+  }
+  .info-row{
+    display:flex; gap:16px; align-items:flex-start;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .info-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .info-row:first-child{ padding-top:0; }
+  .info-icon{
+    width:40px; height:40px; flex-shrink:0;
+    border-radius:10px;
+    background:rgba(255,210,63,0.14);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .info-icon svg{ width:20px; height:20px; color:var(--yellow); }
+  .info-row b{ display:block; font-size:0.95rem; margin-bottom:3px; }
+  .info-row span{ font-size:0.88rem; color:rgba(255,248,240,0.62); line-height:1.5; }
+
+  .hours-table{ width:100%; font-size:0.92rem; }
+  .hours-table tr{ border-bottom:1px solid var(--line); }
+  .hours-table tr:last-child{ border-bottom:none; }
+  .hours-table td{ padding:11px 0; }
+  .hours-table td:first-child{ font-weight:700; color:var(--cream); }
+  .hours-table td:last-child{ text-align:right; color:rgba(255,248,240,0.7); }
+  .hours-table tr.today td{ color:var(--mint); }
+  .hours-table tr.today td:first-child::before{
+    content:"●"; margin-right:6px; font-size:0.6rem;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:900px){ .reviews-strip{ grid-template-columns:1fr; } }
+  .review-card{
+    background:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px;
+    position:relative;
+  }
+  .review-card .stars{ margin-bottom:14px; display:block; font-size:0.95rem;}
+  .review-card p{ font-size:0.96rem; line-height:1.6; color:rgba(255,248,240,0.85); }
+  .review-card .who{
+    margin-top:18px; display:flex; align-items:center; gap:10px;
+    font-size:0.82rem; color:rgba(255,248,240,0.5); font-weight:600;
+  }
+  .who-dot{
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg, var(--magenta), var(--tangerine));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Black'; font-size:0.8rem; color:var(--cream);
+  }
+
+  .rating-banner{
+    display:flex; align-items:center; gap:24px;
+    background:var(--yellow); color:var(--ink);
+    border-radius:var(--radius);
+    padding:26px 32px;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+    border:2px solid var(--ink);
+    box-shadow:var(--shadow-hard);
+  }
+  .rb-score{ font-family:'Archivo Black'; font-size:2.6rem; line-height:1; }
+  .rb-score-sub{ font-size:0.8rem; font-weight:700; opacity:0.7; }
+  .rb-divider{ width:2px; height:46px; background:rgba(27,16,53,0.25); }
+  .rb-stars{ font-size:1.3rem; letter-spacing:2px; }
+  .rb-count{ font-size:0.85rem; font-weight:600; opacity:0.75; margin-top:4px;}
+
+  /* ---------- MAP / VISIT ---------- */
+  .visit-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap:40px;
+  }
+  @media (max-width:900px){ .visit-grid{ grid-template-columns:1fr; } }
+  .map-box{
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:2px solid var(--ink);
+    box-shadow:var(--shadow-hard);
+    min-height:340px;
+  }
+  .map-box iframe{ width:100%; height:100%; min-height:340px; border:0; display:block; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:50px 0 30px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:30px;
+    margin-bottom:36px;
+  }
+  .footer-brand .logo{ margin-bottom:10px; }
+  .footer-brand p{ font-size:0.88rem; color:rgba(255,248,240,0.55); max-width:280px; line-height:1.6; }
+  .footer-links{ display:flex; gap:50px; flex-wrap:wrap; }
+  .footer-col h4{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--yellow); margin-bottom:14px; }
+  .footer-col a, .footer-col span{ display:block; font-size:0.88rem; color:rgba(255,248,240,0.65); margin-bottom:10px; }
+  .footer-col a:hover{ color:var(--cream); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    font-size:0.78rem; color:rgba(255,248,240,0.4);
+    border-top:1px solid var(--line); padding-top:24px;
+  }
+  .social-row{ display:flex; gap:12px; }
+  .social-row a{
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .social-row a:hover{ background:rgba(255,248,240,0.08); }
+  .social-row svg{ width:16px; height:16px; }
+
+  /* floating whatsapp button */
+  .floating-wa{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#25D366;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    border:2px solid var(--ink);
+    animation: pulse 2.4s infinite;
+  }
+  .floating-wa svg{ width:28px; height:28px; fill:#fff; }
+  @keyframes pulse{
+    0%{ box-shadow:0 6px 20px rgba(0,0,0,0.35), 0 0 0 0 rgba(37,211,102,0.5); }
+    70%{ box-shadow:0 6px 20px rgba(0,0,0,0.35), 0 0 0 14px rgba(37,211,102,0); }
+    100%{ box-shadow:0 6px 20px rgba(0,0,0,0.35), 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:600px){
+    .rating-banner{ padding:22px; }
+    .ticket{ transform:rotate(0deg); }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span>TOKICHA</div>
+    <nav class="links">
+      <div class="navlinks-inner">
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <a class="btn" href="https://wa.me/918866530073?text=Hi%20Tokicha!%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.3 1.18-1.8 1.25-.46.07-1.04.1-1.68-.1-.39-.12-.89-.28-1.53-.55-2.7-1.17-4.46-3.9-4.6-4.08-.13-.18-1.1-1.46-1.1-2.78 0-1.32.7-1.96.95-2.23.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.07.62.47.23.55.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.29-.3.45-.15.16-.3.36-.43.48-.14.13-.29.27-.13.55.17.28.75 1.24 1.6 2 1.1.99 2.04 1.3 2.32 1.44.28.14.45.12.62-.07.18-.2.7-.81.89-1.09.18-.27.37-.23.6-.14.24.09 1.55.73 1.81.86.27.13.45.2.51.3.07.12.07.66-.16 1.28z"/></svg>
+        Reserve
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+          VIP Road · Vesu, Surat
+        </div>
+        <h1 class="display">Coffee that<br><span class="hl">hits</span> different<br>on <span class="hl2">VIP&nbsp;Road</span></h1>
+        <p class="lead">Tokicha is your everyday cafe stop for bold brews, loaded plates and a vibe that's actually worth sticking around for. Walk in, settle in, order in.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="https://wa.me/918866530073?text=Hi%20Tokicha!%20I%27d%20like%20to%20order%20online." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.3 1.18-1.8 1.25-.46.07-1.04.1-1.68-.1-.39-.12-.89-.28-1.53-.55-2.7-1.17-4.46-3.9-4.6-4.08-.13-.18-1.1-1.46-1.1-2.78 0-1.32.7-1.96.95-2.23.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.07.62.47.23.55.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.29-.3.45-.15.16-.3.36-.43.48-.14.13-.29.27-.13.55.17.28.75 1.24 1.6 2 1.1.99 2.04 1.3 2.32 1.44.28.14.45.12.62-.07.18-.2.7-.81.89-1.09.18-.27.37-.23.6-.14.24.09 1.55.73 1.81.86.27.13.45.2.51.3.07.12.07.66-.16 1.28z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a class="btn yellow" href="tel:+918866530073">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Call Now
+          </a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><span class="stars">★★★★★</span> <b>4.6</b> (24 reviews)</div>
+          <div class="meta-item">💰 <b>₹400–600</b> per person</div>
+          <div class="meta-item">📍 <b>Ambrosia Business Hub</b>, near Times Corner</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ticket">
+          <div class="ticket-badge">OPEN TODAY</div>
+          <div class="ticket-head">
+            <div class="t-logo">TOKICHA</div>
+            <div class="t-sub">VIP Road · Order Slip</div>
+          </div>
+          <div class="ticket-row"><span>Opens</span><span>11:30 AM</span></div>
+          <div class="ticket-row"><span>Avg. cost for two</span><span>₹800–1200</span></div>
+          <div class="ticket-row"><span>Dine-in</span><span>✓ Available</span></div>
+          <div class="ticket-row"><span>Delivery</span><span>✓ No-contact</span></div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-total"><span>RATING</span><span>4.6 / 5 ★</span></div>
+          <div class="ticket-foot">★ thank you, come again ★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">The Spot</span>
+        <h2 class="display" style="text-transform:none; font-family:'Archivo Black';">A LOOK INSIDE</h2>
+        <p>Real photos coming straight from Tokicha — drop yours in and these tiles update instantly. For now, here's the palette your space lives in.</p>
+      </div>
+      <div class="gallery-strip reveal">
+        <div class="photo-slot">
+          <div class="ph-fill ph-1"></div>
+          <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <span class="ph-add">Add photo</span>
+          <span class="ph-label">Interior &amp; seating</span>
+        </div>
+        <div class="photo-slot">
+          <div class="ph-fill ph-2"></div>
+          <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <span class="ph-add">Add photo</span>
+          <span class="ph-label">Signature brews</span>
+        </div>
+        <div class="photo-slot">
+          <div class="ph-fill ph-3"></div>
+          <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <span class="ph-add">Add photo</span>
+          <span class="ph-label">All-day plates</span>
+        </div>
+        <div class="photo-slot">
+          <div class="ph-fill ph-4"></div>
+          <div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <span class="ph-add">Add photo</span>
+          <span class="ph-label">Entrance, VIP Road</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">What's Good</span>
+        <h2 class="display" style="text-transform:none; font-family:'Archivo Black';">THE MENU</h2>
+        <p>A taster of what's on offer. Full menu available on WhatsApp or in person.</p>
+      </div>
+
+      <div class="menu-tabs reveal">
+        <button class="menu-tab active" data-tab="coffee">Coffee &amp; Brews</button>
+        <button class="menu-tab" data-tab="bites">Small Plates</button>
+        <button class="menu-tab" data-tab="mains">Mains</button>
+        <button class="menu-tab" data-tab="sweet">Something Sweet</button>
+      </div>
+
+      <div class="menu-grid reveal">
+        <!-- coffee -->
+        <div class="menu-item show" data-cat="coffee">
+          <div><div class="mi-name">Tokicha Signature Cold Brew</div><div class="mi-desc">House blend, slow-steeped 18 hours, served over ice.</div><span class="mi-tag">Bestseller</span></div>
+          <div class="mi-price">₹220</div>
+        </div>
+        <div class="menu-item show" data-cat="coffee">
+          <div><div class="mi-name">Hazelnut Cortado</div><div class="mi-desc">Double espresso, steamed milk, hazelnut syrup.</div></div>
+          <div class="mi-price">₹190</div>
+        </div>
+        <div class="menu-item show" data-cat="coffee">
+          <div><div class="mi-name">Classic Cappuccino</div><div class="mi-desc">Rich espresso, microfoam, dusted cocoa.</div></div>
+          <div class="mi-price">₹170</div>
+        </div>
+        <div class="menu-item show" data-cat="coffee">
+          <div><div class="mi-name">Masala Chai</div><div class="mi-desc">Hand-pounded spices, slow-boiled, served piping hot.</div></div>
+          <div class="mi-price">₹90</div>
+        </div>
+
+        <!-- bites -->
+        <div class="menu-item" data-cat="bites">
+          <div><div class="mi-name">Peri Peri Fries</div><div class="mi-desc">Crispy fries tossed in a smoky peri peri seasoning.</div></div>
+          <div class="mi-price">₹180</div>
+        </div>
+        <div class="menu-item" data-cat="bites">
+          <div><div class="mi-name">Cheese Corn Nuggets</div><div class="mi-desc">Golden-fried bites with a gooey corn-cheese center.</div></div>
+          <div class="mi-price">₹210</div>
+        </div>
+        <div class="menu-item" data-cat="bites">
+          <div><div class="mi-name">Loaded Nachos</div><div class="mi-desc">Tortilla chips, salsa, jalapeños, melted cheese sauce.</div><span class="mi-tag">Sharing</span></div>
+          <div class="mi-price">₹260</div>
+        </div>
+        <div class="menu-item" data-cat="bites">
+          <div><div class="mi-name">Paneer Tikka Skewers</div><div class="mi-desc">Char-grilled paneer, mint chutney, onion rings.</div></div>
+          <div class="mi-price">₹230</div>
+        </div>
+
+        <!-- mains -->
+        <div class="menu-item" data-cat="mains">
+          <div><div class="mi-name">Tokicha Loaded Burger</div><div class="mi-desc">Double patty, smoked cheddar, house sauce, fries on the side.</div><span class="mi-tag">Bestseller</span></div>
+          <div class="mi-price">₹320</div>
+        </div>
+        <div class="menu-item" data-cat="mains">
+          <div><div class="mi-name">Peri Peri Pasta</div><div class="mi-desc">Penne tossed in a creamy peri peri sauce, grilled veggies.</div></div>
+          <div class="mi-price">₹280</div>
+        </div>
+        <div class="menu-item" data-cat="mains">
+          <div><div class="mi-name">Tandoori Wrap Platter</div><div class="mi-desc">Two wraps, choice of filling, served with fries &amp; dip.</div></div>
+          <div class="mi-price">₹290</div>
+        </div>
+        <div class="menu-item" data-cat="mains">
+          <div><div class="mi-name">Margherita Pizza</div><div class="mi-desc">Wood-fired base, fresh basil, bocconcini.</div></div>
+          <div class="mi-price">₹310</div>
+        </div>
+
+        <!-- sweet -->
+        <div class="menu-item" data-cat="sweet">
+          <div><div class="mi-name">Molten Chocolate Cake</div><div class="mi-desc">Warm chocolate sponge, liquid center, vanilla scoop.</div><span class="mi-tag">Bestseller</span></div>
+          <div class="mi-price">₹230</div>
+        </div>
+        <div class="menu-item" data-cat="sweet">
+          <div><div class="mi-name">Biscoff Cheesecake</div><div class="mi-desc">No-bake cheesecake, biscoff crumble &amp; drizzle.</div></div>
+          <div class="mi-price">₹240</div>
+        </div>
+        <div class="menu-item" data-cat="sweet">
+          <div><div class="mi-name">Belgian Waffle</div><div class="mi-desc">Crisp waffle, maple syrup, whipped cream, choice of topping.</div></div>
+          <div class="mi-price">₹220</div>
+        </div>
+        <div class="menu-item" data-cat="sweet">
+          <div><div class="mi-name">Affogato</div><div class="mi-desc">Vanilla gelato drowned in a hot espresso shot.</div></div>
+          <div class="mi-price">₹180</div>
+        </div>
+      </div>
+
+      <div class="menu-cta reveal">
+        <a class="btn yellow" href="https://wa.me/918866530073?text=Hi%20Tokicha!%20Can%20I%20get%20the%20full%20menu%20%26%20order%3F" target="_blank" rel="noopener">See full menu on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / HOURS -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="section-tag">Good to know</span>
+        <h2 class="display" style="text-transform:none; font-family:'Archivo Black'; margin-bottom:24px;">VISIT US</h2>
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><b>Address</b><span>G-30 &amp; 31, Ambrosia Business Hub, VIP Rd, near Times Corner, Vesu, Surat, Gujarat 395007</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div><b>Phone</b><span>088665 30073</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg></div>
+            <div><b>Average cost</b><span>₹400–600 per person · Dine-in, Drive-through &amp; No-contact delivery available</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+            <div><b>Plus code</b><span>4QQC+XC Surat, Gujarat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="info-card">
+          <table class="hours-table">
+            <tr class="today"><td>Wednesday</td><td>11:30 AM – 11:00 PM</td></tr>
+            <tr><td>Thursday</td><td>11:30 AM – 11:00 PM</td></tr>
+            <tr><td>Friday</td><td>11:30 AM – 11:30 PM</td></tr>
+            <tr><td>Saturday</td><td>11:30 AM – 11:30 PM</td></tr>
+            <tr><td>Sunday</td><td>11:30 AM – 11:30 PM</td></tr>
+            <tr><td>Monday</td><td>11:30 AM – 11:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>11:30 AM – 11:00 PM</td></tr>
+          </table>
+        </div>
+        <div style="margin-top:20px; display:flex; gap:14px; flex-wrap:wrap;">
+          <a class="btn" href="https://wa.me/918866530073?text=Hi%20Tokicha!%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener">Reserve a table</a>
+          <a class="btn ghost" href="tel:+918866530073">Call 088665 30073</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="section-tag">Word on the street</span>
+        <h2 class="display" style="text-transform:none; font-family:'Archivo Black';">WHAT GUESTS SAY</h2>
+      </div>
+
+      <div class="rating-banner reveal">
+        <div>
+          <div class="rb-score">4.6</div>
+          <div class="rb-score-sub">OUT OF 5</div>
+        </div>
+        <div class="rb-divider"></div>
+        <div>
+          <div class="rb-stars">★★★★★</div>
+          <div class="rb-count">Based on 24 Google reviews</div>
+        </div>
+      </div>
+
+      <div class="reviews-strip reveal">
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>"Service was lovely and the place had a really good atmosphere — definitely coming back."</p>
+          <div class="who"><span class="who-dot">R</span> Google review</div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>"Good food and good vibe — one of the best ambiences around VIP Road, hands down."</p>
+          <div class="who"><span class="who-dot">S</span> Google review</div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>"The food and drinks were fresh and tasty, came out quick even on a busy evening."</p>
+          <div class="who"><span class="who-dot">M</span> Google review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <span class="section-tag">Find us</span>
+        <h2 class="display" style="text-transform:none; font-family:'Archivo Black'; margin-bottom:18px;">RIGHT ON VIP ROAD</h2>
+        <p style="color:rgba(255,248,240,0.7); line-height:1.7; margin-bottom:24px;">Tucked into Ambrosia Business Hub, right near Times Corner in Vesu. Easy to spot, easier to find a reason to stay for seconds.</p>
+        <a class="btn yellow" href="https://www.google.com/maps/dir/?api=1&destination=G-30%2C+Ambrosia+Business+Hub%2C+VIP+Rd%2C+Vesu%2C+Surat%2C+Gujarat+395007" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+      <div class="map-box reveal">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ambrosia%20Business%20Hub%2C%20VIP%20Rd%2C%20Vesu%2C%20Surat%2C%20Gujarat%20395007&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="dot"></span>TOKICHA</div>
+        <p>VIP Road's everyday spot for good coffee, good food and good company. Open every day from 11:30 AM.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <span>G-30 &amp; 31, Ambrosia Business Hub</span>
+          <span>VIP Rd, near Times Corner, Vesu</span>
+          <span>Surat, Gujarat 395007</span>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+918866530073">088665 30073</a>
+          <a href="https://wa.me/918866530073" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tokicha, Surat. All rights reserved.</span>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="https://wa.me/918866530073" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/918866530073?text=Hi%20Tokicha!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.07-1.33C8.53 21.5 10.24 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.3 1.18-1.8 1.25-.46.07-1.04.1-1.68-.1-.39-.12-.89-.28-1.53-.55-2.7-1.17-4.46-3.9-4.6-4.08-.13-.18-1.1-1.46-1.1-2.78 0-1.32.7-1.96.95-2.23.25-.27.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.07.62.47.23.55.78 1.9.85 2.04.07.14.12.3.02.48-.1.18-.15.29-.3.45-.15.16-.3.36-.43.48-.14.13-.29.27-.13.55.17.28.75 1.24 1.6 2 1.1.99 2.04 1.3 2.32 1.44.28.14.45.12.62-.07.18-.2.7-.81.89-1.09.18-.27.37-.23.6-.14.24.09 1.55.73 1.81.86.27.13.45.2.51.3.07.12.07.66-.16 1.28z"/></svg>
+</a>
+
+<script>
+  // Menu tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  const items = document.querySelectorAll('.menu-item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.tab;
+      items.forEach(item => {
+        item.classList.toggle('show', item.dataset.cat === cat);
+      });
+    });
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
